@@ -15,9 +15,10 @@
     --color-jet: #16181b;
 
     --background-color: var(--color-snow);
+    --heading-text: 'Bricolage Grotesque', -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
     --heading-color: var(--color-ink);
     --paragraph-color: var(--color-obsidian);
-    --paragraph-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    --paragraph-text: -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
     --paragraph-text-weight: 200;
 
     --link-color: var(--color-ink);
@@ -140,6 +141,7 @@ h5,
 h6 {
     margin-top: 0;
     margin-bottom: 0.5rem;
+    font-family: var(--heading-text);
     font-weight: 300;
     line-height: 1.1;
     color: var(--heading-color);
@@ -371,6 +373,7 @@ h1 {
 }
 
 .lead {
+    font-family: var(--heading-text);
     font-size: 1.25rem;
     line-height: 1.3;
 
