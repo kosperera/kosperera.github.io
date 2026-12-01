@@ -7,15 +7,11 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.DEPLOY_TARGET === 'codeberg'
-    ? process.env.PRIMARY_SITE
-    : process.env.SECONDARY_SITE,
+  site: process.env.DEPLOY_TARGET === 'codeberg' ? process.env.PRIMARY_SITE : process.env.SECONDARY_SITE,
     trailingSlash: 'always',
     integrations: [mdx(), sitemap()],
     experimental: {
         contentIntellisense: true,
-        headingIdCompat: true,
-        preserveScriptOrder: true
     },
     redirects: {
         '/uses': '/stuff',

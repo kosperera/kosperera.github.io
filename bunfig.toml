@@ -1,8 +1,8 @@
 # Bun is awesome: https://bun.sh/docs/runtime/bunfig
 
-telemetry = true
+telemetry = false
 
 [install]
-auto = "auto"
+auto = true
 dryRun = false
 exact = true

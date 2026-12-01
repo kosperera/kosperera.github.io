@@ -1,7 +1,7 @@
 {
   "name": "kosperera-page",
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
@@ -9,10 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.0",
-    "@astrojs/sitemap": "^3.4.1",
-    "astro": "^5.9.2",
-    "sass": "^1.86.3",
-    "sharp": "^0.33.3"
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13",
+    "sass": "1.108.2",
+    "sharp": "0.35.6"
   }
 }
