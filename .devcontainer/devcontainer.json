@@ -2,24 +2,30 @@
   "name": "Bun",
   // See complete list https://hub.docker.com/r/oven/bun
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "mounts": [
+      "source=${localWorkspaceFolderBasename}-bun,target=/root/.bun,type=volume",
+      "source=${localWorkspaceFolderBasename}-node_modules,target=/workspaces/${localWorkspaceFolderBasename}/node_modules,type=volume",
+  ],
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   "forwardPorts": [
     // Http
-    4321
+    4321,
   ],
   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
   "remoteUser": "root",
   // Add more features. See complete list https://github.com/devcontainers/features
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
-      "configureZshAsDefaultShell": true
+      "configureZshAsDefaultShell": true,
     },
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
       "moby": false,
-      "dockerDashComposeVersion": "v2"
+      "dockerDashComposeVersion": "v2",
     },
-    "ghcr.io/alertbox/oven-sh/bun:1": {}
+    "ghcr.io/alertbox/oven-sh/bun:1": {},
   },
   "containerEnv": {},
   "remoteEnv": {},
@@ -45,7 +51,7 @@
         // Other
         "albert.tabout",
         "streetsidesoftware.code-spell-checker",
-        "bierner.comment-tagged-templates"
+        "bierner.comment-tagged-templates",
       ],
       // Set *default* container specific settings.json values on container create.
       "settings": {
@@ -55,14 +61,16 @@
         "diffEditor.experimental.showMoves": true,
         "diffEditor.renderSideBySide": false,
         "files.watcherExclude": {
-          "**/node_modules/**": true
+          "**/node_modules/**": true,
+          "**/.git/objects/**": true,
+          "**/dist/**": true,
         },
         // Prettifies the response with emojis and such.
         "betterTypeScriptErrors.prettify": true,
         "scm.defaultViewMode": "tree",
-        "terminal.integrated.defaultProfile.linux": "zsh"
-      }
-    }
+        "terminal.integrated.defaultProfile.linux": "zsh",
+      },
+    },
   },
   // Use 'updateContentCommand' to run commands after the container is successfully created.
   // "updateContentCommand": {
@@ -70,6 +78,7 @@
   // },
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": {
-    "restore": "bun install"
-  }
+    "permissions": "sudo chown -R $(whoami):$(whoami) node_modules /root/.cache",
+    "restore": "bun install",
+  },
 }
