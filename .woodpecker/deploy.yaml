@@ -7,6 +7,18 @@ when:
 steps:
   build:
     image: oven/bun:latest
+    when:
+      - path:
+          include:
+            - .woodpecker/**
+            - public/**
+            - src/**
+            - .env
+            - astro.config.mjs
+            - bun.lock
+            - bunfig.toml
+            - package.json
+            - tsconfig.json
     environment:
       DEPLOY_TARGET: codeberg
     commands:
